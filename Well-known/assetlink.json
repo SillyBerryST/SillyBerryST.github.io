@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.sillyberryst.twa",
+        "sha256_cert_fingerprints": ["60:84:57:EA:CC:3A:6E:35:21:B3:D5:AA:3A:D2:21:42:BB:A8:BA:CE:D9:ED:70:3C:55:C3:3F:C9:D8:C7:68:22"]
+      }
+    }]
