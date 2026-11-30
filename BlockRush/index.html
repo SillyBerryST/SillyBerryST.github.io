@@ -1,6 +1,56 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+  <script>
+  window.FreeApp = window.FreeApp || {};
+  window.FreeApp.ads = {
+    showRewarded: function(placement, adUnitId) {
+      return new Promise(function(resolve) {
+        var adUrl = 'https://uplcm.com/4/12389110';
+        var openedAt = Date.now();
+        var finished = false;
+
+        function finish(rewarded) {
+          if (finished) return;
+          finished = true;
+          document.removeEventListener('visibilitychange', onReturn);
+          window.removeEventListener('focus', onReturn);
+          clearTimeout(fallbackTimer);
+          resolve(rewarded);
+        }
+
+        function onReturn() {
+          if (document.visibilityState === 'hidden') return;
+          var elapsed = Date.now() - openedAt;
+          if (elapsed >= 4000) {
+            finish(true);
+          } else if (elapsed >= 1200) {
+            finish(false);
+          }
+        }
+
+        var win = window.open(adUrl, '_blank', 'noopener,noreferrer');
+        if (!win) {
+          var a = document.createElement('a');
+          a.href = adUrl;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+
+        document.addEventListener('visibilitychange', onReturn);
+        window.addEventListener('focus', onReturn);
+
+        var fallbackTimer = setTimeout(function() {
+          finish(true);
+        }, 8000);
+      });
+    }
+  };
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Block Rush</title>
